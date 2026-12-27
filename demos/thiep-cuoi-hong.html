@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiệp Cưới | Đăng Khoa & Bảo Linh</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blush:#f7e0e0;
+  --blush-mid:#e8a4a4;
+  --blush-deep:#c9647a;
+  --rose:#a83255;
+  --rose-pale:#fdf0f3;
+  --gold:#c9a96e;
+  --gold-lt:#e8d5b0;
+  --cream:#fefaf8;
+  --text:#3a1a24;
+  --muted:#8a5060;
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);font-family:'Be Vietnam Pro',sans-serif;font-weight:300;overflow-x:hidden;color:var(--text)}
+
+/* ── SPLASH ── */
+#splash{
+  position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(135deg,#2a0a14 0%,#5a1a30 50%,#2a0a14 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:30px;transition:opacity 1s ease,transform 1s ease;
+}
+#splash.hide{opacity:0;pointer-events:none;transform:scale(1.05)}
+
+.sp-petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.petal{position:absolute;font-size:1.2rem;opacity:0.15;animation:petalFall linear infinite}
+@keyframes petalFall{
+  0%{transform:translateY(-10vh) rotate(0deg) translateX(0);opacity:0}
+  10%{opacity:0.2}90%{opacity:0.1}
+  100%{transform:translateY(110vh) rotate(720deg) translateX(40px);opacity:0}
+}
+
+.sp-icon{font-size:2.8rem;margin-bottom:20px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+.sp-title{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(1.8rem,6vw,3rem);
+  color:#f7c5d0;margin-bottom:8px;text-align:center;
+  text-shadow:0 2px 20px rgba(247,192,208,0.4);
+}
+.sp-sub{font-size:0.73rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:28px;text-align:center}
+.sp-rule{width:180px;height:1px;background:linear-gradient(90deg,transparent,var(--blush-mid),transparent);margin-bottom:26px}
+.sp-input{
+  width:100%;max-width:360px;padding:14px 22px;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(247,192,208,0.35);
+  border-radius:40px;color:#fff;font-family:'Be Vietnam Pro',sans-serif;font-size:1rem;
+  outline:none;text-align:center;margin-bottom:16px;transition:border-color 0.3s;
+}
+.sp-input::placeholder{color:rgba(255,255,255,0.3)}
+.sp-input:focus{border-color:#f7c5d0}
+.sp-btn{
+  padding:14px 50px;
+  background:linear-gradient(135deg,var(--blush-deep),var(--rose));
+  color:#fff;border:none;border-radius:40px;
+  font-family:'Be Vietnam Pro',sans-serif;font-size:0.9rem;font-weight:500;
+  letter-spacing:0.12em;cursor:pointer;
+  box-shadow:0 6px 28px rgba(168,50,85,0.4);transition:transform 0.2s,box-shadow 0.3s;
+}
+.sp-btn:hover{transform:scale(1.05);box-shadow:0 8px 36px rgba(168,50,85,0.55)}
+
+/* ── MUSIC ── */
+#music-btn{
+  position:fixed;bottom:24px;right:24px;z-index:999;
+  width:52px;height:52px;border-radius:50%;
+  background:var(--rose);border:2px solid var(--gold);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;box-shadow:0 4px 20px rgba(168,50,85,0.4);
+  transition:transform 0.3s;animation:ring 2.5s ease-in-out infinite;
+}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(201,100,122,0.4),0 4px 20px rgba(168,50,85,0.4)}60%{box-shadow:0 0 0 14px rgba(201,100,122,0),0 4px 20px rgba(168,50,85,0.4)}}
+#music-btn:hover{transform:scale(1.12)}
+.music-caption{
+  position:fixed;bottom:32px;right:84px;z-index:999;
+  background:rgba(42,10,20,0.85);color:#fff;
+  font-size:0.68rem;letter-spacing:.03em;
+  padding:6px 12px;border-radius:20px;
+  opacity:0;pointer-events:none;transition:opacity .3s ease;
+  white-space:nowrap;
+}
+#music-btn:hover + .music-caption{opacity:1}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;
+  background:linear-gradient(160deg,#2a0a14 0%,#5a1a30 40%,#8a3050 70%,#5a1a30 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:80px 24px;position:relative;overflow:hidden;
+}
+#hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 40%,rgba(247,192,208,0.12) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-flowers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hf{position:absolute;font-size:1.4rem;opacity:0.08;animation:hfloat linear infinite}
+@keyframes hfloat{0%{transform:translateY(110vh) rotate(0deg)}100%{transform:translateY(-10vh) rotate(360deg)}}
+
+.hero-greeting{font-size:0.72rem;letter-spacing:0.38em;text-transform:uppercase;color:rgba(247,192,208,0.65);margin-bottom:10px;animation:fu 1s 0.2s both}
+.hero-guest{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(2rem,7vw,3.8rem);color:#fff;
+  margin-bottom:30px;animation:fu 1s 0.35s both;min-height:1.3em;
+  text-shadow:0 2px 20px rgba(247,192,208,0.3);
+}
+.hero-invite{font-size:0.7rem;letter-spacing:0.4em;text-transform:uppercase;color:rgba(255,255,255,0.38);margin-bottom:18px;animation:fu 1s 0.45s both}
+
+/* ornament ring */
+.hero-ring{
+  border:1px solid rgba(247,192,208,0.25);
+  padding:48px 44px;border-radius:4px;
+  position:relative;animation:fu 1s 0.5s both;
+  max-width:500px;
+}
+.hero-ring::before,.hero-ring::after{
+  content:'✦';position:absolute;color:var(--blush-mid);font-size:0.9rem;background:transparent;
+}
+.hero-ring::before{top:-10px;left:50%;transform:translateX(-50%)}
+.hero-ring::after{bottom:-10px;left:50%;transform:translateX(-50%)}
+
+.hero-names{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.6rem,9vw,5.8rem);
+  color:#fff;line-height:1.05;
+  text-shadow:0 4px 30px rgba(0,0,0,0.4);
+}
+.hero-and{
+  display:block;font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:0.45em;color:var(--blush-mid);margin:10px 0;letter-spacing:0.05em;
+}
+.gold-rule{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px auto}
+.hero-date{font-size:0.82rem;letter-spacing:0.25em;color:rgba(255,255,255,0.45);margin-top:4px}
+.hero-line{margin:32px auto 0;width:1px;height:65px;background:linear-gradient(to bottom,transparent,var(--blush-mid),transparent);animation:fu 1s 1s both}
+
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ── SECTIONS ── */
+.sect{padding:80px 20px;max-width:700px;margin:0 auto;text-align:center}
+.sect-tag{display:inline-block;font-size:0.68rem;letter-spacing:0.38em;text-transform:uppercase;color:var(--blush-deep);margin-bottom:14px}
+h2.wh2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:400;color:var(--text);line-height:1.25;margin-bottom:20px}
+.w-rule{width:55px;height:3px;background:linear-gradient(90deg,var(--blush-mid),var(--blush-deep));border-radius:2px;margin:20px auto}
+p.body-t{font-size:0.95rem;line-height:1.95;color:var(--muted)}
+
+/* ── COUPLE ── */
+.cpl-g{display:grid;grid-template-columns:1fr 55px 1fr;align-items:center;gap:16px;margin:40px 0}
+.pc{
+  background:#fff;border-radius:20px;padding:28px 18px;
+  border:1px solid rgba(232,164,164,0.3);
+  box-shadow:0 6px 30px rgba(168,50,85,0.08);
+  position:relative;overflow:hidden;
+}
+.pc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blush-mid),var(--blush-deep))}
+.pc-icon{font-size:2.4rem;margin-bottom:12px}
+.pc-name{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--text)}
+.pc-role{font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--blush-deep);margin:5px 0 10px}
+.pc-parents{font-size:0.78rem;color:var(--muted);line-height:1.65}
+.big-amp{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:3.2rem;color:var(--blush-deep);text-align:center}
+
+/* ── GALLERY ── */
+#gallery{background:#2a0a14;max-width:100%;padding:0}
+.sshow{position:relative;width:100%;height:65vw;max-height:500px;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;background-size:cover;background-position:center}
+.slide.active{opacity:1}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(42,10,20,0.7) 0%,transparent 55%)}
+.slide-cap{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#fff;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;text-shadow:0 2px 10px rgba(0,0,0,0.5)}
+.sdots{position:absolute;bottom:14px;right:16px;display:flex;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.3);cursor:pointer;transition:background 0.3s,transform 0.3s}
+.dot.active{background:var(--blush-mid);transform:scale(1.5)}
+
+/* ── SCHEDULE ── */
+#sched{background:var(--rose-pale);max-width:100%;padding:80px 20px}
+#sched .inn{max-width:700px;margin:0 auto;text-align:center}
+.ev-g{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.ev-c{background:#fff;border-radius:16px;padding:28px 20px;border:1px solid rgba(232,164,164,0.25);box-shadow:0 4px 20px rgba(168,50,85,0.07);position:relative;overflow:hidden}
+.ev-c::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blush-mid),var(--blush-deep))}
+.ev-icon{font-size:2rem;margin-bottom:10px}
+.ev-name{font-family:'Playfair Display',serif;font-size:1rem;color:var(--text);margin-bottom:10px}
+.ev-det{font-size:0.82rem;color:var(--muted);line-height:1.85}
+
+/* ── COUNTDOWN ── */
+#cdown{
+  background:linear-gradient(135deg,#2a0a14,#5a1a30);
+  max-width:100%;padding:80px 20px;text-align:center;position:relative;overflow:hidden;
+}
+#cdown::before{content:'♡ ♡ ♡';position:absolute;top:20px;left:0;right:0;font-size:7rem;color:rgba(255,255,255,0.03);pointer-events:none;letter-spacing:2rem}
+.cnt-row{display:flex;justify-content:center;gap:16px;margin-top:40px;flex-wrap:wrap}
+.cnt-b{background:rgba(255,255,255,0.07);border:1px solid rgba(247,192,208,0.2);border-radius:16px;padding:24px 18px;min-width:78px}
+.cnt-n{font-family:'Playfair Display',serif;font-size:3rem;color:var(--blush-mid);line-height:1}
+.cnt-l{font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-top:6px;display:block}
+
+/* ── TIMELINE ── */
+.tl{position:relative;padding:20px 0;margin-top:40px}
+.tl::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,transparent,var(--blush-mid),transparent);transform:translateX(-50%)}
+.tl-r{display:flex;align-items:flex-start;margin-bottom:30px;position:relative}
+.tl-r:nth-child(odd){flex-direction:row-reverse}
+.tl-c{width:44%;background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 2px 16px rgba(168,50,85,0.08);border-left:3px solid var(--blush-mid)}
+.tl-r:nth-child(odd) .tl-c{margin-right:7%;border-left:none;border-right:3px solid var(--blush-mid);text-align:right}
+.tl-r:nth-child(even) .tl-c{margin-left:7%}
+.tl-t{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--text)}
+.tl-d{font-size:0.79rem;color:var(--muted);margin-top:4px}
+.tl-dot{position:absolute;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:var(--blush-mid);border:3px solid var(--cream);top:14px}
+
+/* ── MAP ── */
+#mapsec{background:var(--cream);max-width:100%;padding:80px 20px}
+#mapsec .inn{max-width:700px;margin:0 auto;text-align:center}
+.map-fr{width:100%;height:280px;border:none;border-radius:16px;margin-top:28px;box-shadow:0 4px 24px rgba(0,0,0,0.1)}
+.btn-ol{display:inline-block;margin-top:18px;padding:12px 34px;border:2px solid var(--blush-deep);color:var(--blush-deep);text-decoration:none;font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;border-radius:40px;transition:all 0.3s}
+.btn-ol:hover{background:var(--blush-deep);color:#fff}
+
+/* ── RSVP ── */
+#rsvp{background:var(--rose-pale);max-width:100%;padding:80px 20px}
+#rsvp .inn{max-width:520px;margin:0 auto;text-align:center}
+.rsvp-card{
+  background:#fff;border-radius:20px;padding:40px 32px;
+  box-shadow:0 8px 40px rgba(168,50,85,0.1);margin-top:32px;
+  position:relative;
+}
+.rsvp-card::before{content:'💕';position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:2rem;background:#fff;padding:0 8px}
+.r-inp{width:100%;padding:13px 18px;border:1.5px solid rgba(232,164,164,0.35);background:#fff9fa;border-radius:12px;font-family:'Be Vietnam Pro',sans-serif;font-size:0.9rem;color:var(--text);outline:none;margin-bottom:12px;transition:border-color 0.3s}
+.r-inp:focus{border-color:var(--blush-deep)}
+.att-row{display:flex;gap:10px;margin-bottom:12px}
+.a-btn{flex:1;padding:12px;border:1.5px solid rgba(232,164,164,0.35);background:#fff;border-radius:12px;cursor:pointer;font-family:'Be Vietnam Pro',sans-serif;font-size:0.82rem;color:var(--muted);transition:all 0.3s}
+.a-btn.sel{background:var(--rose);color:#fff;border-color:var(--rose)}
+.r-sub{width:100%;padding:15px;border:none;background:linear-gradient(135deg,var(--blush-deep),var(--rose));color:#fff;border-radius:12px;font-family:'Be Vietnam Pro',sans-serif;font-size:0.82rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:opacity 0.3s}
+.r-sub:hover{opacity:0.87}
+.rsvp-ok{display:none;padding:32px;text-align:center}
+.rsvp-ok-i{font-size:3rem;margin-bottom:12px}
+.rsvp-ok-t{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--text);margin-bottom:8px}
+.rsvp-ok-m{font-size:0.88rem;color:var(--muted);line-height:1.75}
+
+/* ── FOOTER ── */
+footer{background:linear-gradient(180deg,#2a0a14,#1a0610);text-align:center;padding:70px 20px;color:rgba(255,255,255,0.35)}
+.ft-deco{font-size:1.6rem;letter-spacing:14px;margin-bottom:16px;color:var(--blush-mid);opacity:0.7}
+.ft-names{font-family:'Playfair Display',serif;font-style:italic;font-size:2.8rem;color:var(--blush-mid);margin-bottom:10px}
+.ft-date{font-size:0.75rem;letter-spacing:0.25em}
+.ft-brand{margin-top:28px;font-size:0.62rem;letter-spacing:0.2em;opacity:0.22;text-transform:uppercase}
+
+/* ── UTIL ── */
+.fi{opacity:0;transform:translateY(28px);transition:opacity 0.8s ease,transform 0.8s ease}
+.fi.vis{opacity:1;transform:none}
+@media(max-width:500px){
+  .cpl-g{grid-template-columns:1fr;gap:8px}.big-amp{font-size:2.4rem}
+  .ev-g{grid-template-columns:1fr}
+  .hero-ring{padding:36px 22px}
+  .tl::before{left:22px}
+  .tl-r,.tl-r:nth-child(odd){flex-direction:column;padding-left:48px}
+  .tl-c,.tl-r:nth-child(odd) .tl-c{width:100%;margin:0;border-right:none;border-left:3px solid var(--blush-mid);text-align:left}
+  .tl-dot{left:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="sp-petals" id="sp-petals"></div>
+  <div class="sp-icon">🌸</div>
+  <div class="sp-title">Tin Vui Hạnh Phúc</div>
+  <div class="sp-sub">Nhập tên của bạn để mở thiệp</div>
+  <div class="sp-rule"></div>
+  <input class="sp-input" id="guest-input" type="text" placeholder="🌸  Họ và tên của bạn  🌸" maxlength="60">
+  <button class="sp-btn" onclick="enterInvite()">Mở Thiệp 💕</button>
+</div>
+
+<!-- MUSIC: phát qua YouTube chính thức -->
+<div id="yt-player" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"></div>
+<button id="music-btn" onclick="toggleMusic()" title="Váy Cưới — ERIK x Kai Đinh">🎵</button>
+<div class="music-caption">Váy Cưới — ERIK x Kai Đinh</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-flowers" id="hero-flowers"></div>
+  <div class="hero-greeting">Kính Gửi</div>
+  <div class="hero-guest" id="hero-guest">Quý Khách</div>
+  <div class="hero-invite">✦ &nbsp; Trân Trọng Kính Mời &nbsp; ✦</div>
+  <div class="hero-ring">
+    <div class="hero-names">
+      Đăng Khoa
+      <span class="hero-and">&</span>
+      Bảo Linh
+    </div>
+    <div class="gold-rule"></div>
+    <div class="hero-date">🌸 &nbsp; 15 . 06 . 2027 &nbsp; 🌸</div>
+  </div>
+  <div class="hero-line"></div>
+</section>
+
+<!-- QUOTE -->
+<div class="sect fi">
+  <span class="sect-tag">Lời Ngỏ</span>
+  <h2 class="wh2" style="font-style:italic">"Tình yêu không phải là nhìn nhau,<br>mà là cùng nhau nhìn về một hướng."</h2>
+  <div class="w-rule"></div>
+  <p class="body-t">Với tất cả tình yêu và lòng biết ơn, chúng tôi bắt đầu một chương mới<br>— là vợ chồng, là gia đình, là nhà. 🌸❤️</p>
+</div>
+
+<!-- COUPLE -->
+<div class="sect fi" style="border-top:1px solid rgba(232,164,164,0.2);border-bottom:1px solid rgba(232,164,164,0.2)">
+  <span class="sect-tag">Nhân Vật Chính</span>
+  <div class="cpl-g">
+    <div class="pc">
+      <div class="pc-icon">🤵</div>
+      <div class="pc-name">Đăng Khoa</div>
+      <div class="pc-role">Chú Rể</div>
+      <div class="pc-parents">Con trai của<br>Ông Phạm Văn K &amp; Bà Đỗ Thị L</div>
+    </div>
+    <div class="big-amp">&</div>
+    <div class="pc">
+      <div class="pc-icon">👰</div>
+      <div class="pc-name">Bảo Linh</div>
+      <div class="pc-role">Cô Dâu</div>
+      <div class="pc-parents">Con gái của<br>Ông Ngô Văn M &amp; Bà Bùi Thị N</div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div id="gallery">
+  <div class="sshow">
+    <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=80')">
+      <div class="slide-overlay"></div>
+      <div class="slide-cap">Một tình yêu đẹp 🌸</div>
+    </div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=80')">
+      <div class="slide-overlay"></div>
+      <div class="slide-cap">Hạnh phúc bắt đầu từ đây 💕</div>
+    </div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=1200&q=80')">
+      <div class="slide-overlay"></div>
+      <div class="slide-cap">Cùng nhau mãi mãi 🌹</div>
+    </div>
+    <div class="sdots" id="dots"></div>
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+<div id="sched">
+  <div class="inn fi">
+    <span class="sect-tag">Lịch Trình</span>
+    <h2 class="wh2">Save The Date 🌸</h2>
+    <div class="w-rule"></div>
+    <div class="ev-g">
+      <div class="ev-c fi">
+        <div class="ev-icon">🌺</div>
+        <div class="ev-name">Lễ Vu Quy</div>
+        <div class="ev-det">Chủ Nhật · 08:00<br>15.06.2027<br>Nhằm ngày 20 tháng 5 Đinh Mùi<br>Tại: Nhà Gái - Đà Nẵng</div>
+      </div>
+      <div class="ev-c fi">
+        <div class="ev-icon">🥂</div>
+        <div class="ev-name">Lễ Thành Hôn & Tiệc Mừng</div>
+        <div class="ev-det">Chủ Nhật · 17:00<br>15.06.2027<br>Nhằm ngày 20 tháng 5 Đinh Mùi<br>Tại: Trung Tâm Tiệc Cưới Đà Nẵng</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COUNTDOWN -->
+<div id="cdown">
+  <span class="sect-tag" style="color:var(--blush-mid)">Đếm Ngược</span>
+  <h2 class="wh2" style="color:#fff;margin-top:10px">Ngày Trọng Đại 💕</h2>
+  <div class="cnt-row">
+    <div class="cnt-b"><div class="cnt-n" id="cd-d">00</div><span class="cnt-l">Ngày</span></div>
+    <div class="cnt-b"><div class="cnt-n" id="cd-h">00</div><span class="cnt-l">Giờ</span></div>
+    <div class="cnt-b"><div class="cnt-n" id="cd-m">00</div><span class="cnt-l">Phút</span></div>
+    <div class="cnt-b"><div class="cnt-n" id="cd-s">00</div><span class="cnt-l">Giây</span></div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="sect" style="max-width:800px;margin:0 auto">
+  <span class="sect-tag fi">Chương Trình</span>
+  <h2 class="wh2 fi">Timeline</h2>
+  <div class="w-rule"></div>
+  <div class="tl">
+    <div class="tl-r fi"><div class="tl-c"><div class="tl-t">16:00</div><div class="tl-d">🌸 Đón khách · Check in</div></div><div class="tl-dot"></div></div>
+    <div class="tl-r fi"><div class="tl-c"><div class="tl-t">17:00</div><div class="tl-d">💍 Hôn Lễ</div></div><div class="tl-dot"></div></div>
+    <div class="tl-r fi"><div class="tl-c"><div class="tl-t">18:00</div><div class="tl-d">🥂 Khai Tiệc</div></div><div class="tl-dot"></div></div>
+    <div class="tl-r fi"><div class="tl-c"><div class="tl-t">21:30</div><div class="tl-d">🌹 Tiễn Khách</div></div><div class="tl-dot"></div></div>
+  </div>
+</div>
+
+<!-- MAP -->
+<div id="mapsec">
+  <div class="inn fi">
+    <span class="sect-tag">Địa Điểm</span>
+    <h2 class="wh2">Nơi Chúng Mình Chờ Bạn 🗺️</h2>
+    <p class="body-t">Số 1, Đường Nguyễn Văn Linh, Quận Hải Châu, TP. Đà Nẵng</p>
+    <iframe class="map-fr"
+      src="https://www.google.com/maps?q=Trung+tam+tiec+cuoi+Da+Nang&output=embed"
+      allowfullscreen loading="lazy"></iframe>
+    <br>
+    <a href="https://maps.google.com" target="_blank" class="btn-ol">Xem Chỉ Đường</a>
+  </div>
+</div>
+
+<!-- RSVP -->
+<div id="rsvp">
+  <div class="inn">
+    <span class="sect-tag fi">Xác Nhận Tham Dự</span>
+    <h2 class="wh2 fi">Bạn Có Đến Không? 🌸</h2>
+    <div class="w-rule"></div>
+    <p class="body-t fi">Hãy xác nhận để chúng mình chuẩn bị đón tiếp chu đáo nhất. Trân trọng!</p>
+    <div class="rsvp-card fi">
+      <div id="rsvp-form">
+        <input class="r-inp" id="r-name" type="text" placeholder="🌸  Họ và tên của bạn">
+        <input class="r-inp" id="r-phone" type="tel" placeholder="📞  Số điện thoại (tuỳ chọn)">
+        <div class="att-row">
+          <button class="a-btn sel" id="btn-yes" onclick="selAtt('yes')">✅ Có Thể Tham Dự</button>
+          <button class="a-btn" id="btn-no" onclick="selAtt('no')">❌ Không Thể Tham Dự</button>
+        </div>
+        <input class="r-inp" id="r-note" type="text" placeholder="💬  Lời chúc / nhắn nhủ (tuỳ chọn)">
+        <button class="r-sub" onclick="doRSVP()">GỬI XÁC NHẬN 💕</button>
+      </div>
+      <div class="rsvp-ok" id="rsvp-ok">
+        <div class="rsvp-ok-i">🎉</div>
+        <div class="rsvp-ok-t">Cảm Ơn Bạn!</div>
+        <div class="rsvp-ok-m">Chúng mình rất hân hạnh được đón tiếp bạn.<br>Hẹn gặp trong ngày vui! 🌸❤️<br><small style="display:inline-block;margin-top:10px;padding:6px 10px;border-radius:8px;background:rgba(255,243,230,.92);color:#7C4A1B;font-size:12px;line-height:1.45;">(Bản demo minh họa: lời xác nhận chỉ được lưu tạm trên trình duyệt của bạn, chưa gửi tới máy chủ.)</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-deco">🌸 💕 🌸</div>
+  <div class="ft-names">Đăng Khoa & Bảo Linh</div>
+  <div class="ft-date">15 . 06 . 2027</div>
+  <div class="ft-brand">🌸 Thiệp Cưới Online 🌸</div>
+</footer>
+
+<script>
+// ── YOUTUBE MUSIC (phát qua YouTube chính thức, ẩn khung video) ──
+var ytPlayer, ytReady = false, isPlaying = false, pendingPlay = false;
+(function(){
+  var tag = document.createElement('script');
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+})();
+window.onYouTubeIframeAPIReady = function(){
+  ytPlayer = new YT.Player('yt-player', {
+    height: '1', width: '1',
+    videoId: 'Y5VoCfbB6As',
+    playerVars: { autoplay: 0, controls: 0 },
+    events: {
+      'onReady': function(){
+        ytReady = true;
+        if(pendingPlay){ playMusic(); pendingPlay = false; }
+      }
+    }
+  });
+};
+function playMusic(){
+  if(!ytReady){ pendingPlay = true; return; }
+  ytPlayer.playVideo();
+  isPlaying = true;
+  document.getElementById('music-btn').textContent = '⏸';
+}
+function pauseMusic(){
+  if(ytReady) ytPlayer.pauseVideo();
+  isPlaying = false;
+  document.getElementById('music-btn').textContent = '🎵';
+}
+function toggleMusic(){
+  if(isPlaying) pauseMusic(); else playMusic();
+}
+
+// PETALS SPLASH
+const petals=['🌸','🌺','🌹','💮','🏵️'];
+const sp=document.getElementById('sp-petals');
+for(let i=0;i<20;i++){
+  const p=document.createElement('div');p.className='petal';
+  p.textContent=petals[i%petals.length];
+  p.style.left=Math.random()*100+'%';
+  p.style.fontSize=(0.8+Math.random()*1.2)+'rem';
+  p.style.animationDuration=(8+Math.random()*14)+'s';
+  p.style.animationDelay=(-Math.random()*20)+'s';
+  sp.appendChild(p);
+}
+
+// HERO FLOWERS
+const hf=document.getElementById('hero-flowers');
+for(let i=0;i<16;i++){
+  const f=document.createElement('div');f.className='hf';
+  f.textContent=petals[i%petals.length];
+  f.style.left=Math.random()*100+'%';
+  f.style.fontSize=(1+Math.random()*1.4)+'rem';
+  f.style.animationDuration=(14+Math.random()*20)+'s';
+  f.style.animationDelay=(-Math.random()*25)+'s';
+  hf.appendChild(f);
+}
+
+// SPLASH
+function enterInvite(){
+  const name=document.getElementById('guest-input').value.trim()||'Quý Khách';
+  document.getElementById('hero-guest').textContent=name;
+  document.getElementById('splash').classList.add('hide');
+  setTimeout(()=>document.getElementById('splash').remove(),1000);
+  // Nhạc bắt đầu phát ngay sau khi khách bấm "Mở Thiệp" (thao tác người dùng)
+  playMusic();
+}
+document.getElementById('guest-input').addEventListener('keydown',e=>{if(e.key==='Enter')enterInvite()});
+
+// SLIDESHOW
+const slides=document.querySelectorAll('.slide'),dotsEl=document.getElementById('dots');
+let cur=0;
+slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.onclick=()=>goSlide(i);dotsEl.appendChild(d);});
+function goSlide(n){slides[cur].classList.remove('active');dotsEl.children[cur].classList.remove('active');cur=(n+slides.length)%slides.length;slides[cur].classList.add('active');dotsEl.children[cur].classList.add('active');}
+setInterval(()=>goSlide(cur+1),4500);
+
+// COUNTDOWN
+const wedding=new Date('2027-06-15T17:00:00');
+function tick(){
+  const now=new Date(),diff=Math.max(0,wedding-now);
+  const pad=n=>String(Math.floor(n)).padStart(2,'0');
+  document.getElementById('cd-d').textContent=pad(diff/86400000);
+  document.getElementById('cd-h').textContent=pad((diff%86400000)/3600000);
+  document.getElementById('cd-m').textContent=pad((diff%3600000)/60000);
+  document.getElementById('cd-s').textContent=pad((diff%60000)/1000);
+}
+tick();setInterval(tick,1000);
+
+// RSVP
+let att='yes';
+function selAtt(v){att=v;document.getElementById('btn-yes').classList.toggle('sel',v==='yes');document.getElementById('btn-no').classList.toggle('sel',v==='no');}
+function doRSVP(){try{const _n=document.getElementById('r-name')?.value.trim();if(_n)localStorage.setItem('nw_demo_rsvp_hong',JSON.stringify({name:_n,at:new Date().toISOString()}));}catch{}
+  const name=document.getElementById('r-name').value.trim();
+  if(!name){alert('Vui lòng nhập tên của bạn nhé! 🌸');return;}
+  document.getElementById('rsvp-form').style.display='none';
+  document.getElementById('rsvp-ok').style.display='block';
+}
+
+// SCROLL FADE
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')});},{threshold:0.12});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+</script>
+
+<style>
+.nw-back-pill{position:fixed;top:16px;left:16px;z-index:99999;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(17,19,21,.84);color:#fff;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:13px;font-weight:600;text-decoration:none;backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.16);transition:transform .2s,background .2s}
+.nw-back-pill:hover{transform:translateY(-1px);background:#0F5C4D}
+</style>
+<a class="nw-back-pill" href="../projects.html">&#8592; NhanWeb Studio</a>
+
+
+<div style="background:#FFF3E6;color:#7C4A1B;text-align:center;padding:12px 18px;font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:13px;font-weight:600;border-top:1px solid #EBD3B8;line-height:1.5;position:relative;z-index:99;">
+  Sản phẩm minh họa — thông tin và đánh giá khách hàng là dữ liệu mẫu.
+  <a href="https://zalo.me/0799661531" target="_blank" rel="noopener noreferrer" style="margin-left:10px;color:#0068FF;font-weight:700;text-decoration:underline;">Đặt thiệp thật qua Zalo</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lá Boutique — Demo bởi NhanWeb Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#FDF7F3;--surface:#FFFFFF;--ink:#3A241C;--muted:#7A5F54;--accent:#C86D3B;--line:#EADAD0}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+    .container{width:min(1060px,calc(100% - 36px));margin:0 auto}
+    header{padding:16px 0;border-bottom:1px solid var(--line);background:#FDF7F3;position:sticky;top:0;z-index:40}
+    .nav{display:flex;justify-content:space-between;align-items:center}
+    .logo{font-family:'Playfair Display',serif;font-style:italic;font-size:23px;font-weight:600;color:var(--ink);text-decoration:none}
+    .btn{display:inline-flex;align-items:center;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:600;border:0;cursor:pointer;text-decoration:none;transition:.2s}
+    .btn-warm{background:var(--accent);color:#fff}.btn-warm:hover{background:#AA572A}
+    .hero{text-align:center;padding:82px 0 64px}
+    .hero h1{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(2.4rem,5vw,3.9rem);line-height:1.12;margin:14px auto 16px;max-width:15ch}
+    .hero p{color:var(--muted);max-width:50ch;margin:0 auto 28px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:72px}
+    .item{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+    .art{aspect-ratio:4/3;display:grid;place-items:center;font-family:'Playfair Display',serif;font-style:italic;font-size:22px;color:var(--ink)}
+    .item-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .item-body h3{margin:0;font-size:17px}
+    .item-body p{margin:0;color:var(--muted);font-size:13.8px;flex:1}
+    .item-foot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line)}
+    .order-box{background:#3A241C;color:#FFF5EE;border-radius:24px;padding:40px;margin-bottom:84px;text-align:center}
+    .nw-back-pill{position:fixed;bottom:18px;left:18px;z-index:999;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#121517;color:#fff;font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+    @media(max-width:800px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Lá Boutique</a>
+      <a href="#order" class="btn btn-warm" style="padding:8px 16px;font-size:13px;">Đặt giao nhanh 2h</a>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="container">
+      <span style="display:inline-block;padding:5px 14px;border-radius:999px;background:#F4DFD3;color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;">Hoa tươi &amp; Quà tặng theo mùa</span>
+      <h1>Gửi trọn yêu thương qua từng đóa hoa.</h1>
+      <p>Thiết kế bó hoa &amp; hộp quà tinh tế cho sinh nhật, khai trương và ngày kỷ niệm. Tặng kèm thiệp viết tay miễn phí và chụp ảnh duyệt trước khi giao.</p>
+      <a href="#catalog" class="btn btn-warm">Chọn mẫu bán chạy ↓</a>
+    </div>
+  </section>
+  <section class="container" id="catalog">
+    <div class="grid">
+      <div class="item">
+        <div class="art" style="background:linear-gradient(135deg,#F3D4C6,#E2B09A);">Nắng Mai</div>
+        <div class="item-body"><h3>Bó Hoa Nắng Mai</h3><p>Hồng kem, cúc tana và lá bạc — nhẹ nhàng tặng sinh nhật hoặc cảm ơn.</p><div class="item-foot"><strong>450.000đ</strong><button class="btn btn-warm" style="padding:7px 14px;font-size:13px;" onclick="pick('Bó Hoa Nắng Mai')">Chọn mẫu</button></div></div>
+      </div>
+      <div class="item">
+        <div class="art" style="background:linear-gradient(135deg,#E2E9DC,#C0D2B5);">Bình Yên</div>
+        <div class="item-body"><h3>Hộp Quà Nến &amp; Hoa</h3><p>Kết hợp nến thơm tinh dầu gỗ và hoa khô giữ lâu, đóng hộp ribbon thủ công.</p><div class="item-foot"><strong>590.000đ</strong><button class="btn btn-warm" style="padding:7px 14px;font-size:13px;" onclick="pick('Hộp Quà Nến & Hoa')">Chọn mẫu</button></div></div>
+      </div>
+      <div class="item">
+        <div class="art" style="background:linear-gradient(135deg,#F6E4C8,#E3C08C);">Khai Trương</div>
+        <div class="item-body"><h3>Giỏ Hoa Khai Trương Mini</h3><p>Tông cam đất – vàng kem hiện đại, phù hợp đặt quầy thu ngân &amp; bàn lễ tân.</p><div class="item-foot"><strong>680.000đ</strong><button class="btn btn-warm" style="padding:7px 14px;font-size:13px;" onclick="pick('Giỏ Hoa Khai Trương Mini')">Chọn mẫu</button></div></div>
+      </div>
+    </div>
+    <div class="order-box" id="order">
+      <h2 style="font-family:'Playfair Display',serif;font-style:italic;font-size:30px;margin:0 0 10px;">Phiếu đặt hoa nhanh (bản demo)</h2>
+      <p id="pickedText" style="color:#E7D2C6;margin:0 0 18px;">Bấm <strong>“Chọn mẫu”</strong> trên bó hoa bên trên để tự động đưa sản phẩm vào đơn hàng mẫu.</p>
+      <div style="max-width:520px;margin:0 auto 20px;display:grid;gap:10px;text-align:left;">
+        <input id="btProduct" type="text" placeholder="Mẫu hoa đang chọn" readonly style="padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font:inherit;">
+        <input id="btName" type="text" placeholder="Tên người đặt" style="padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font:inherit;">
+        <input id="btAddress" type="text" placeholder="Địa chỉ giao hoa (dữ liệu thử nghiệm)" style="padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font:inherit;">
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+        <button type="button" class="btn btn-warm" onclick="sendZaloOrder()">Sao chép đơn &amp; mở Zalo</button>
+        <a href="../contact.html?service=Landing%20page&template=L%C3%A1%20Boutique" class="btn" style="background:#fff;color:#3A241C;">Làm Landing Page giống mẫu này →</a>
+      </div>
+      <div id="btNote" style="margin-top:12px;font-size:13px;color:#F3C8A8;"></div>
+    </div>
+  </section>
+  <div style="background:#FFF3E6;color:#7C4A1B;text-align:center;padding:12px 18px;font-size:13px;font-weight:600;border-top:1px solid #EBD3B8;">Sản phẩm minh họa — thông tin, giá sản phẩm và hình thức giao hàng là dữ liệu mẫu.</div>
+  <a class="nw-back-pill" href="../projects.html">← Quay lại NhanWeb Studio</a>
+  <script>
+    function pick(name){
+      document.getElementById('btProduct').value=name;
+      document.getElementById('pickedText').textContent='Đã đưa vào đơn hàng mẫu: '+name;
+      document.getElementById('btNote').textContent='';
+      document.getElementById('order').scrollIntoView({behavior:'smooth'});
+    }
+    function sendZaloOrder(){
+      const prod=document.getElementById('btProduct').value||'Chưa chọn mẫu hoa';
+      const who=document.getElementById('btName').value.trim()||'(chưa nhập)';
+      const addr=document.getElementById('btAddress').value.trim()||'(chưa nhập)';
+      const text=`[DEMO ĐẶT HOA LÁ BOUTIQUE]\nMẫu: ${prod}\nNgười đặt: ${who}\nĐịa chỉ: ${addr}\n(Mình muốn tư vấn làm Landing Page tương tự)`;
+      navigator.clipboard?.writeText(text).catch(()=>{});
+      document.getElementById('btNote').textContent='Đã sao chép nội dung đơn mẫu! Đang mở Zalo tư vấn...';
+      window.open('https://zalo.me/0799661531','_blank','noopener,noreferrer');
+    }
+  </script>
+</body>
+</html>

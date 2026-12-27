@@ -1,0 +1,13 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor & logs
+.vscode/
+*.log
+*.tmp
+
+# Secrets (do not commit)
+.env
+.env.*
