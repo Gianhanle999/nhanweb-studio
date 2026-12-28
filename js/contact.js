@@ -344,7 +344,7 @@
             <strong>Loại website:</strong> ${escapeHtml(data.service)}<br>
             <strong>Ngân sách:</strong> ${escapeHtml(data.budget)}
           </div>
-          <div style="margin-top:10px;">NhanWeb Studio sẽ liên hệ tư vấn và gửi báo giá trong vòng <strong>2 – 4 giờ làm việc</strong>. Nếu cần trao đổi ngay, bạn có thể nhắn Zalo kèm mã đơn:</div>
+          <div style="margin-top:10px;">NhanWeb Studio sẽ liên hệ tư vấn và gửi báo giá sau khi tiếp nhận yêu cầu trong thời gian làm việc. Nếu cần trao đổi ngay, bạn có thể nhắn Zalo kèm mã đơn:</div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
             <button type="button" class="btn btn-zalo btn-sm" id="okZaloBtn">Nhắn Zalo kèm mã ${escapeHtml(data.orderCode)}</button>
             <a href="${mailtoHref}" class="btn btn-outline btn-sm">Gửi thêm bản sao Email</a>

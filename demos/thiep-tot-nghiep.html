@@ -189,7 +189,7 @@ footer{background:var(--green-bar);color:rgba(255,255,255,0.75);text-align:cente
       <div class="info-box">
         <div class="ic">📅</div>
         <div class="main">08:00 Sáng</div>
-        <div class="sub">Chủ Nhật, 28/12/2026</div>
+        <div class="sub">Chủ Nhật, 17/01/2027</div>
       </div>
       <div class="info-box">
         <div class="ic">📍</div>
@@ -202,6 +202,7 @@ footer{background:var(--green-bar);color:rgba(255,255,255,0.75);text-align:cente
 
     <div class="rsvp-title">Xác Nhận Tham Dự &amp; Chụp Ảnh Kỷ Yếu</div>
     <div id="rsvp-form">
+        <p style="font-size:.82rem;line-height:1.6;margin:0 0 12px;opacity:.85;">Bản demo: xác nhận chỉ lưu trên trình duyệt này, không gửi đến người tổ chức. Hãy dùng tên giả khi thử.</p>
       <input class="rsvp-input" id="r-name" type="text" placeholder="Họ và tên của bạn...">
       <div class="att-row">
         <button class="att-btn sel" id="btn-yes" onclick="selAtt('yes')">✅ Sẽ Tham Dự</button>
@@ -212,7 +213,7 @@ footer{background:var(--green-bar);color:rgba(255,255,255,0.75);text-align:cente
     <div class="rsvp-ok" id="rsvp-ok">
       <div class="em">🎉</div>
       <div class="t">Cảm Ơn Bạn!</div>
-      <div class="m">Lời xác nhận đã được ghi lại.<br>Hẹn gặp bạn trong ngày vinh dự này! 🎓<br><small style="display:inline-block;margin-top:10px;padding:6px 10px;border-radius:8px;background:rgba(255,243,230,.92);color:#7C4A1B;font-size:12px;line-height:1.45;">(Bản demo minh họa: lời xác nhận chỉ được lưu tạm trên trình duyệt của bạn, chưa gửi tới máy chủ.)</small></div>
+      <div class="m">Bạn đã hoàn thành thao tác xem thử RSVP. 🎓<br><small style="display:inline-block;margin-top:10px;padding:6px 10px;border-radius:8px;background:rgba(255,243,230,.92);color:#7C4A1B;font-size:12px;line-height:1.45;">(Bản demo minh họa: lời xác nhận chỉ được lưu tạm trên trình duyệt của bạn, chưa gửi tới máy chủ.)</small></div>
     </div>
   </div>
 </div>
@@ -232,9 +233,9 @@ footer{background:var(--green-bar);color:rgba(255,255,255,0.75);text-align:cente
   <div class="g-label">Kỷ Niệm</div>
   <div class="g-heading">Hành Trình 4 Năm Đại Học</div>
   <div class="g-grid">
-    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=500&q=80" alt="Kỷ niệm 1">
-    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500&q=80" alt="Kỷ niệm 2">
-    <img src="https://images.unsplash.com/photo-1627556704302-624286467c65?w=500&q=80" alt="Kỷ niệm 3">
+    <img src="../assets/images/graduation-memory.webp" alt="Mũ tốt nghiệp, bằng tốt nghiệp và hoa trắng">
+    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500&q=80" alt="Kỷ niệm 2" onerror="this.onerror=null;this.src='../assets/images/graduation-memory.webp';">
+    <img src="https://images.unsplash.com/photo-1627556704302-624286467c65?w=500&q=80" alt="Kỷ niệm 3" onerror="this.onerror=null;this.src='../assets/images/graduation-memory.webp';">
   </div>
 </section>
 
@@ -250,16 +251,15 @@ function selAtt(v){
   document.getElementById('btn-yes').classList.toggle('sel',v==='yes');
   document.getElementById('btn-no').classList.toggle('sel',v==='no');
 }
-function doRSVP(){try{const _n=document.getElementById('r-name')?.value.trim();if(_n)localStorage.setItem('nw_demo_rsvp_grad',JSON.stringify({name:_n,at:new Date().toISOString()}));}catch{}
+function doRSVP(){try{const _n=document.getElementById('r-name')?.value.trim();if(_n)localStorage.setItem('nw_demo_rsvp_grad',JSON.stringify({name:_n,att,at:new Date().toISOString()}));}catch{}
   const name=document.getElementById('r-name').value.trim();
   if(!name){alert('Vui lòng nhập tên của bạn nhé!');return;}
   document.getElementById('rsvp-form').style.display='none';
   document.getElementById('rsvp-ok').style.display='block';
-  console.log({name, att});
 }
 
 // Đếm ngược — đổi ngày tại đây khi dùng thật
-const eventDate=new Date('2026-12-28T08:00:00');
+const eventDate=new Date('2027-01-17T08:00:00+07:00');
 function tick(){
   const now=new Date(), diff=Math.max(0, eventDate-now);
   const pad=n=>String(Math.floor(n)).padStart(2,'0');

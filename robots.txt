@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nhanweb-studio.pages.dev/sitemap.xml
+Sitemap: https://nhanweb-studio.3120224105.workers.dev/sitemap.xml

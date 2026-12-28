@@ -351,12 +351,12 @@ footer{background:linear-gradient(180deg,#2a0a14,#1a0610);text-align:center;padd
       <div class="ev-c fi">
         <div class="ev-icon">🌺</div>
         <div class="ev-name">Lễ Vu Quy</div>
-        <div class="ev-det">Chủ Nhật · 08:00<br>15.06.2027<br>Nhằm ngày 20 tháng 5 Đinh Mùi<br>Tại: Nhà Gái - Đà Nẵng</div>
+        <div class="ev-det">Thứ Ba · 08:00<br>15.06.2027<br>Ngày âm lịch mẫu (cập nhật theo khách)<br>Tại: Nhà Gái - Đà Nẵng</div>
       </div>
       <div class="ev-c fi">
         <div class="ev-icon">🥂</div>
         <div class="ev-name">Lễ Thành Hôn & Tiệc Mừng</div>
-        <div class="ev-det">Chủ Nhật · 17:00<br>15.06.2027<br>Nhằm ngày 20 tháng 5 Đinh Mùi<br>Tại: Trung Tâm Tiệc Cưới Đà Nẵng</div>
+        <div class="ev-det">Thứ Ba · 17:00<br>15.06.2027<br>Ngày âm lịch mẫu (cập nhật theo khách)<br>Tại: Trung Tâm Tiệc Cưới Đà Nẵng</div>
       </div>
     </div>
   </div>
@@ -410,6 +410,7 @@ footer{background:linear-gradient(180deg,#2a0a14,#1a0610);text-align:center;padd
     <p class="body-t fi">Hãy xác nhận để chúng mình chuẩn bị đón tiếp chu đáo nhất. Trân trọng!</p>
     <div class="rsvp-card fi">
       <div id="rsvp-form">
+        <p style="font-size:.82rem;line-height:1.6;margin:0 0 12px;opacity:.85;">Bản demo: xác nhận chỉ lưu trên trình duyệt này, không gửi đến người tổ chức. Hãy dùng tên giả khi thử.</p>
         <input class="r-inp" id="r-name" type="text" placeholder="🌸  Họ và tên của bạn">
         <input class="r-inp" id="r-phone" type="tel" placeholder="📞  Số điện thoại (tuỳ chọn)">
         <div class="att-row">
@@ -516,7 +517,7 @@ function goSlide(n){slides[cur].classList.remove('active');dotsEl.children[cur].
 setInterval(()=>goSlide(cur+1),4500);
 
 // COUNTDOWN
-const wedding=new Date('2027-06-15T17:00:00');
+const wedding=new Date('2027-06-15T17:00:00+07:00');
 function tick(){
   const now=new Date(),diff=Math.max(0,wedding-now);
   const pad=n=>String(Math.floor(n)).padStart(2,'0');
@@ -530,7 +531,7 @@ tick();setInterval(tick,1000);
 // RSVP
 let att='yes';
 function selAtt(v){att=v;document.getElementById('btn-yes').classList.toggle('sel',v==='yes');document.getElementById('btn-no').classList.toggle('sel',v==='no');}
-function doRSVP(){try{const _n=document.getElementById('r-name')?.value.trim();if(_n)localStorage.setItem('nw_demo_rsvp_hong',JSON.stringify({name:_n,at:new Date().toISOString()}));}catch{}
+function doRSVP(){try{const _n=document.getElementById('r-name')?.value.trim();if(_n)localStorage.setItem('nw_demo_rsvp_hong',JSON.stringify({name:_n,att,at:new Date().toISOString()}));}catch{}
   const name=document.getElementById('r-name').value.trim();
   if(!name){alert('Vui lòng nhập tên của bạn nhé! 🌸');return;}
   document.getElementById('rsvp-form').style.display='none';

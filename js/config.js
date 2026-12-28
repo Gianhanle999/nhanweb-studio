@@ -19,7 +19,7 @@ window.STUDIO_CONFIG = {
 
   /**
    * Cấu hình GỬI DỮ LIỆU THẬT cho form liên hệ (contact.html)
-   * Đã kích hoạt sẵn FormSubmit.co gửi thẳng về Gmail: lenguyengianhan@gmail.com
+   * Đã cấu hình FormSubmit.co gửi về Gmail: lenguyengianhan@gmail.com
    * Lưu ý: Ở lần gửi thử đầu tiên sau khi đưa web lên mạng, mở hộp thư Gmail
    * bấm "Activate Form" một lần duy nhất để kích hoạt nhận đơn tự động!
    *

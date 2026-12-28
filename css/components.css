@@ -334,6 +334,7 @@
 
 .browser-url {
   flex: 1;
+  min-width: 0;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -748,6 +749,7 @@
 .mock-bar i:nth-child(3) { background: #7EC18B; }
 
 .mock-bar span {
+  min-width: 0;
   margin-left: 8px;
   font-size: 10px;
   color: #7A828A;

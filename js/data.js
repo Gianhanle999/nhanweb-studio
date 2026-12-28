@@ -8,18 +8,18 @@ window.STUDIO_PROJECTS = [
     category: "doanh-nghiep",
     categoryLabel: "Website Doanh nghiệp",
     thumbClass: "thumb-cafe",
-    domain: "nhanweb-studio.pages.dev/demos/moc-cafe.html",
+    domain: "nhanweb-studio.3120224105.workers.dev/demos/moc-cafe",
     demoUrl: "demos/moc-cafe.html",
     priceEstimate: "Từ 2.500.000đ",
     timeline: "5 – 7 ngày",
-    shortDesc: "Website giới thiệu quán cà phê rang xay với thực đơn phân nhóm, không gian quán và đặt bàn nhanh.",
-    fullDesc: "Thiết kế ấm áp, tôn lên hương vị cà phê thủ công và không gian quán. Tối ưu trải nghiệm trên điện thoại để khách mở từ Google Maps hoặc Facebook có thể xem menu, giá đồ uống và nhắn đặt bàn ngay.",
+    shortDesc: "Website mẫu quán cà phê với menu phân nhóm, không gian quán và phiếu đặt bàn minh họa (lưu cục bộ).",
+    fullDesc: "Thiết kế ấm áp, tôn lên hương vị cà phê thủ công và không gian quán. Demo hiển thị menu, giá đồ uống và luồng tạo phiếu đặt bàn cục bộ; chưa gửi dữ liệu đến quán. Kết nối nhận đặt bàn thật theo yêu cầu.",
     tags: ["Menu số", "Responsive", "SEO địa phương"],
     features: [
       "Hero kể chuyện thương hiệu kèm nút Xem Menu & Đặt bàn",
       "Thực đơn lọc nhanh theo nhóm: Cà phê, Trà trái cây, Bánh ngọt",
       "Khối giới thiệu không gian, giờ mở cửa & chỉ đường",
-      "Tích hợp nút Zalo / gọi điện nhanh cho khách đặt bàn"
+      "Phiếu đặt bàn lưu cục bộ; liên hệ NhanWeb Studio qua Zalo"
     ],
     tech: "HTML5, CSS3, JavaScript, Responsive Mobile-first",
     previewHtml: `
@@ -42,18 +42,18 @@ window.STUDIO_PROJECTS = [
     category: "doanh-nghiep",
     categoryLabel: "Website Doanh nghiệp",
     thumbClass: "thumb-spa",
-    domain: "nhanweb-studio.pages.dev/demos/an-spa.html",
+    domain: "nhanweb-studio.3120224105.workers.dev/demos/an-spa",
     demoUrl: "demos/an-spa.html",
-    priceEstimate: "Từ 2.800.000đ",
+    priceEstimate: "Từ 2.500.000đ",
     timeline: "5 – 8 ngày",
-    shortDesc: "Website spa trị liệu với bảng giá liệu trình rõ ràng, form đặt lịch hẹn và nút tư vấn Zalo.",
-    fullDesc: "Tông màu xanh sage & kem thư thái giúp khách hàng cảm nhận sự chuyên nghiệp ngay khi mở trang. Cấu trúc rõ ràng từ liệu trình nổi bật, bảng giá minh bạch đến form đặt lịch giữ chỗ nhanh chóng.",
+    shortDesc: "Website mẫu spa với bảng giá liệu trình, phiếu đặt lịch minh họa (lưu cục bộ) và nút tư vấn Zalo.",
+    fullDesc: "Tông màu xanh sage & kem thư thái giúp khách hàng cảm nhận sự chuyên nghiệp ngay khi mở trang. Cấu trúc từ bảng giá đến phiếu hẹn minh họa lưu cục bộ; chưa kết nối hệ thống quản lý lịch thật.",
     tags: ["Đặt lịch", "Bảng liệu trình", "Zalo CTA"],
     features: [
       "Bảng giá liệu trình chăm sóc da & massage cổ vai gáy rõ ràng",
-      "Form đặt lịch chọn ngày/giờ & dịch vụ mong muốn",
-      "Đánh giá khách hàng thật tăng độ tin cậy trước khi book",
-      "Nút tư vấn trực tiếp qua Zalo nổi trên màn hình"
+      "Phiếu minh họa chọn ngày/giờ & dịch vụ, lưu trên trình duyệt",
+      "Khối đánh giá khách hàng sử dụng dữ liệu minh họa",
+      "Liên kết Zalo tư vấn thiết kế website"
     ],
     tech: "HTML5, CSS3, JavaScript, Form Booking",
     previewHtml: `
@@ -75,18 +75,18 @@ window.STUDIO_PROJECTS = [
     category: "landing-page",
     categoryLabel: "Landing Page",
     thumbClass: "thumb-boutique",
-    domain: "nhanweb-studio.pages.dev/demos/la-boutique.html",
+    domain: "nhanweb-studio.3120224105.workers.dev/demos/la-boutique",
     demoUrl: "demos/la-boutique.html",
     priceEstimate: "Từ 1.500.000đ",
     timeline: "3 – 5 ngày",
-    shortDesc: "Landing page bán bộ sưu tập hoa tươi & quà tặng theo mùa, tối ưu chạy quảng cáo và chốt đơn Zalo.",
-    fullDesc: "Trang bán hàng một trang (single-page) tập trung chuyển đổi cao: hiển thị bộ sưu tập nổi bật, ưu đãi theo dịp lễ, chính sách giao nhanh 2h và form đặt hàng nhanh để chủ shop nhận thông tin ngay.",
-    tags: ["Chuyển đổi cao", "Đặt nhanh", "Mobile-first"],
+    shortDesc: "Landing page mẫu giới thiệu hoa & quà tặng theo mùa, chọn sản phẩm, sao chép yêu cầu và mở Zalo.",
+    fullDesc: "Trang mẫu một trang giới thiệu bộ sưu tập, ưu đãi minh họa và tính năng chọn mẫu, sao chép yêu cầu rồi mở Zalo; người dùng tự gửi tin nhắn.",
+    tags: ["CTA rõ ràng", "Đặt nhanh", "Mobile-first"],
     features: [
       "Hero nổi bật bộ sưu tập kèm CTA đặt ngay trong 1 chạm",
-      "Lưới sản phẩm hoa & hộp quà có gắn nhãn bán chạy",
+      "Lưới sản phẩm hoa & hộp quà có nhãn minh họa",
       "Khối ưu đãi theo dịp (khai trương, sinh nhật, 8/3, 20/10)",
-      "Form nhận thông tin giao hoa & kết nối Zalo chốt đơn"
+      "Tạo nội dung đơn mẫu, sao chép rồi mở Zalo để người dùng tự gửi"
     ],
     tech: "HTML5, CSS3, JavaScript, Landing Conversion",
     previewHtml: `
@@ -109,18 +109,18 @@ window.STUDIO_PROJECTS = [
     category: "ca-nhan",
     categoryLabel: "Website Cá nhân",
     thumbClass: "thumb-portfolio",
-    domain: "nhanweb-studio.pages.dev/demos/personal-portfolio.html",
+    domain: "nhanweb-studio.3120224105.workers.dev/demos/personal-portfolio",
     demoUrl: "demos/personal-portfolio.html",
     priceEstimate: "Từ 1.800.000đ",
     timeline: "4 – 6 ngày",
     shortDesc: "Website portfolio tối giản cho nhiếp ảnh gia, freelancer, stylist hoặc chuyên gia tự do.",
-    fullDesc: "Bố cục editorial hiện đại giúp làm nổi bật năng lực cá nhân, dự án đã thực hiện, bảng gói chụp/dịch vụ và form book lịch hợp tác chuyên nghiệp khi gửi cho khách hàng hoặc nhà tuyển dụng.",
+    fullDesc: "Bố cục editorial hiện đại giúp làm nổi bật năng lực cá nhân, dự án đã thực hiện, bảng gói chụp/dịch vụ và form đặt lịch hợp tác minh họa (chưa gửi máy chủ) khi gửi cho khách hàng hoặc nhà tuyển dụng.",
     tags: ["Portfolio", "Tối giản", "Booking"],
     features: [
       "Hồ sơ cá nhân & câu chuyện làm nghề ấn tượng",
       "Thư viện album lọc theo thể loại (Chân dung, Cưới, Sản phẩm)",
       "Bảng gói dịch vụ & quy trình làm việc minh bạch",
-      "Liên kết mạng xã hội & form đặt lịch hợp tác"
+      "Liên kết mạng xã hội & form đặt lịch minh họa chưa gửi máy chủ"
     ],
     tech: "HTML5, CSS3, JavaScript, Editorial Grid",
     previewHtml: `
@@ -129,7 +129,7 @@ window.STUDIO_PROJECTS = [
         <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:8px;align-items:center;">
           <div>
             <div style="font-size:15px;font-weight:700;line-height:1.15;">Visual Storyteller<br>&amp; Photographer</div>
-            <div style="font-size:8.5px;color:#9CA3AA;margin-top:5px;">Đà Nẵng · Available 2026</div>
+            <div style="font-size:8.5px;color:#9CA3AA;margin-top:5px;">Đà Nẵng · Portfolio mẫu</div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
             <div style="height:44px;border-radius:6px;background:linear-gradient(145deg,#3A4046,#1F2327);"></div>
@@ -146,18 +146,18 @@ window.STUDIO_PROJECTS = [
     category: "thiep-online",
     categoryLabel: "Thiệp Online",
     thumbClass: "thumb-invite-green",
-    domain: "nhanweb-studio.pages.dev/demos/thiep-cuoi-xanh.html",
+    domain: "nhanweb-studio.3120224105.workers.dev/demos/thiep-cuoi-xanh",
     demoUrl: "demos/thiep-cuoi-xanh.html",
     priceEstimate: "Từ 299.000đ",
     timeline: "1 – 2 ngày",
-    shortDesc: "Thiệp cưới điện tử theme xanh thiên nhiên có đếm ngược, bản đồ tiệc, nhạc nền và xác nhận tham dự.",
-    fullDesc: "Sản phẩm thật từ hệ thống tạo thiệp tự động của NhanWeb Studio. Mở mượt mà trên điện thoại khi gửi qua Zalo/Messenger, tự động hiển thị tên cô dâu chú rể, lịch trình 2 nhà và nút chỉ đường Google Maps.",
+    shortDesc: "Thiệp cưới mẫu theme xanh thiên nhiên có đếm ngược, bản đồ tiệc và RSVP minh họa (lưu cục bộ).",
+    fullDesc: "Mẫu thiệp do NhanWeb Studio xây dựng để minh họa cách cá nhân hóa tên, lịch trình và chỉ đường. RSVP minh họa chỉ lưu trên trình duyệt; danh sách khách mời trực tuyến cần tích hợp riêng.",
     tags: ["Đếm ngược", "Bản đồ", "Nhạc nền"],
     features: [
       "Mở phong bì hiệu ứng mượt mà, sang trọng",
       "Đồng hồ đếm ngược thời gian thực tới ngày cưới",
       "Tích hợp nút chỉ đường Google Maps đến nhà hàng",
-      "Phát nhạc nền YouTube chính thức & gửi link riêng từng cặp đôi"
+      "Tùy chọn nhạc nền có quyền sử dụng & link riêng từng cặp đôi"
     ],
     tech: "HTML5, CSS3, JavaScript, Template Automation",
     previewHtml: `
@@ -174,12 +174,12 @@ window.STUDIO_PROJECTS = [
     category: "thiep-online",
     categoryLabel: "Thiệp Online",
     thumbClass: "thumb-invite-gold",
-    domain: "nhanweb-studio.pages.dev/demos/thiep-cuoi-vang.html",
+    domain: "nhanweb-studio.3120224105.workers.dev/demos/thiep-cuoi-vang",
     demoUrl: "demos/thiep-cuoi-vang.html",
     priceEstimate: "Từ 299.000đ",
     timeline: "1 – 2 ngày",
-    shortDesc: "Thiệp cưới sắc vàng champagne cổ điển, sang trọng, phù hợp tiệc cưới tại trung tâm hội nghị.",
-    fullDesc: "Phiên bản theme vàng hoàng gia nổi bật với đường viền tinh tế, phông chữ serif thanh lịch, đầy đủ thông tin lễ Vu Quy – Thành Hôn, đếm ngược và bản đồ chỉ đường.",
+    shortDesc: "Thiệp cưới mẫu sắc vàng champagne, có đếm ngược và RSVP minh họa (lưu cục bộ).",
+    fullDesc: "Phiên bản theme vàng hoàng gia nổi bật với đường viền tinh tế, phông chữ serif thanh lịch, thông tin lễ Vu Quy – Thành Hôn, đếm ngược và bản đồ chỉ đường; RSVP chỉ lưu trên trình duyệt.",
     tags: ["Hoàng gia", "Nhạc nền", "Gửi qua Zalo"],
     features: [
       "Bảng màu vàng champagne & kem cổ điển đầy sang trọng",
@@ -201,12 +201,12 @@ window.STUDIO_PROJECTS = [
     category: "thiep-online",
     categoryLabel: "Thiệp Online",
     thumbClass: "thumb-invite-rose",
-    domain: "nhanweb-studio.pages.dev/demos/thiep-cuoi-hong.html",
+    domain: "nhanweb-studio.3120224105.workers.dev/demos/thiep-cuoi-hong",
     demoUrl: "demos/thiep-cuoi-hong.html",
     priceEstimate: "Từ 299.000đ",
     timeline: "1 – 2 ngày",
-    shortDesc: "Thiệp cưới sắc hồng pastel ngọt ngào, nhẹ nhàng dành cho các cặp đôi yêu thích sự lãng mạn.",
-    fullDesc: "Theme Rose Romance được chăm chút từng chi tiết typography, khoảng trắng và màu sắc dịu mắt, kèm sẵn nhạc nền và bản đồ chỉ đường giúp khách mời xem nhanh mọi thông tin cần thiết.",
+    shortDesc: "Thiệp cưới mẫu sắc hồng pastel, có bản đồ và RSVP minh họa (lưu cục bộ).",
+    fullDesc: "Theme Rose Romance được chăm chút từng chi tiết typography, khoảng trắng và màu sắc dịu mắt, có bản đồ chỉ đường và RSVP minh họa lưu cục bộ; thu thập RSVP trực tuyến cần tích hợp riêng.",
     tags: ["Pastel", "Lãng mạn", "Bản đồ"],
     features: [
       "Tông hồng phấn dịu nhẹ, ảnh xem trước đẹp khi chia sẻ link",
@@ -228,17 +228,17 @@ window.STUDIO_PROJECTS = [
     category: "thiep-online",
     categoryLabel: "Thiệp Online",
     thumbClass: "thumb-grad",
-    domain: "nhanweb-studio.pages.dev/demos/thiep-tot-nghiep.html",
+    domain: "nhanweb-studio.3120224105.workers.dev/demos/thiep-tot-nghiep",
     demoUrl: "demos/thiep-tot-nghiep.html",
     priceEstimate: "Từ 149.000đ",
-    timeline: "Trong 24 giờ",
-    shortDesc: "Thiệp mời lễ tốt nghiệp hiện đại cho sinh viên, gửi bạn bè & gia đình nhanh gọn qua Zalo.",
+    timeline: "1 – 2 ngày (dự kiến)",
+    shortDesc: "Thiệp tốt nghiệp mẫu có đếm ngược và RSVP minh họa (lưu cục bộ), dễ chia sẻ qua Zalo.",
     fullDesc: "Mẫu thiệp điện tử tối giản, trẻ trung giúp bạn chia sẻ thời gian, địa điểm tổ chức lễ tốt nghiệp, lời mời chân thành và hướng dẫn di chuyển tới trường chỉ với một đường link.",
-    tags: ["Siêu tốc 24h", "Trẻ trung", "Gửi Zalo"],
+    tags: ["1 – 2 ngày", "Trẻ trung", "Gửi Zalo"],
     features: [
       "Tông xanh navy học thuật trang trọng và hiện đại",
       "Hiển thị rõ ngày giờ, cổng vào & khoa/ngành tốt nghiệp",
-      "Giao diện nhẹ, tải tức thì ngay trên mạng 4G",
+      "Giao diện gọn nhẹ, tối ưu cho thiết bị di động",
       "Dễ dàng chỉnh sửa tên người gửi & ảnh kỷ niệm"
     ],
     tech: "HTML5, CSS3, JavaScript",
